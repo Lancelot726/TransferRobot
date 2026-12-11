@@ -1,0 +1,15 @@
+PyYAML>=6.0
+numpy>=1.24.4
+torch>=2.1
+torchvision>=0.16
+transformers>=4.45
+accelerate>=0.30
+safetensors>=0.4
+sentencepiece>=0.1.99
+Pillow>=10.0
+scipy>=1.10
+openai>=1.40
+requests>=2.31
+websockets>=12.0
+msgpack>=1.0
+typing_extensions>=4.8

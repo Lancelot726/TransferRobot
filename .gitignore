@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+manifest.json
+components/nav/datasets/
+components/nav/outputs/
+*.pt
+*.pth
+*.safetensors
+*.log
+.env

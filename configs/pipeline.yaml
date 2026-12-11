@@ -1,0 +1,49 @@
+project:
+  name: TransferRobot
+  version: 0.1.0
+
+paths:
+  nav_root: components/nav
+  vla_root: components/vla
+
+navigation:
+  mode: replay
+  results_file: examples/replay/sample_nav_result.json
+  output_dir: runs/nav
+  datasets_dir: components/nav/datasets
+  dataset_name: touchdown
+  scenario: unseen
+  split: dev
+  image: llava-OV
+  model_name: qwen3.5-omni-plus
+  visual_model_path: ""
+  api_key_env: DASHSCOPE_API_KEY
+  api_base: https://dashscope.aliyuncs.com/compatible-mode/v1
+  map_dir: ""
+  image_dir: ""
+  python: python
+  num_instances: 1
+  max_steps: 50
+  seed: 1
+  extra_args: []
+
+manipulation:
+  mode: mock
+  host: 127.0.0.1
+  port: 10093
+  max_steps: 8
+  action_chunk: 8
+  action_dim: 7
+  use_ddim: true
+  num_ddim_steps: 10
+
+handoff:
+  manipulation_instruction_template: "Perform the manipulation task at the destination: {instruction}"
+  observation_dir: ""
+  observation_count: 2
+  image_size: 224
+
+pipeline:
+  strict_success: true
+  max_manip_retries: 0
+  output_dir: runs

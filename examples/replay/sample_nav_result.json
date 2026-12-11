@@ -1,0 +1,92 @@
+{
+  "opts": {
+    "dataset_name": "synthetic",
+    "split": "dev",
+    "scenario": "unseen",
+    "max_steps": 50
+  },
+  "instances": {
+    "1": {
+      "idx": "1",
+      "navigation_text": "Walk forward to the intersection, turn right, and stop at the red bench.",
+      "navigation_task": {
+        "1": "walk forward",
+        "2": "turn right",
+        "3": "stop at the red bench"
+      },
+      "start_heading": 0,
+      "gold_actions": ["init", "forward", "forward", "turn_right", "forward", "stop"],
+      "gold_states": [
+        ["pano-a", 0],
+        ["pano-b", 0],
+        ["pano-b", 0],
+        ["pano-c", 90],
+        ["pano-d", 90],
+        ["pano-d", 90]
+      ],
+      "gold_pano_path": ["pano-a", "pano-b", "pano-c", "pano-d"],
+      "agent_actions": ["init", "forward", "forward", "turn_right", "forward", "stop"],
+      "agent_states": [
+        ["pano-a", 0],
+        ["pano-b", 0],
+        ["pano-b", 0],
+        ["pano-c", 90],
+        ["pano-d", 90],
+        ["pano-d", 90]
+      ],
+      "agent_pano_path": ["pano-a", "pano-b", "pano-c", "pano-d"],
+      "subtask_judge": [true, true, true, true],
+      "manipulation_instruction": "pick up the red cup",
+      "metrics": {
+        "tc": 1,
+        "spd": 0,
+        "kpa": 1.0,
+        "nDTW": 1.0
+      }
+    },
+    "2": {
+      "idx": "2",
+      "navigation_text": "Go past the fountain and stop beside the blue door.",
+      "navigation_task": {
+        "1": "go past the fountain",
+        "2": "stop beside the blue door"
+      },
+      "start_heading": 180,
+      "gold_actions": ["init", "forward", "forward", "turn_left", "forward", "stop"],
+      "gold_states": [
+        ["pano-x", 180],
+        ["pano-y", 180],
+        ["pano-z", 180],
+        ["pano-w", 270],
+        ["pano-v", 270],
+        ["pano-v", 270]
+      ],
+      "gold_pano_path": ["pano-x", "pano-y", "pano-z", "pano-w", "pano-v"],
+      "agent_actions": ["init", "forward", "turn_left", "forward", "stop"],
+      "agent_states": [
+        ["pano-x", 180],
+        ["pano-y", 180],
+        ["pano-z", 270],
+        ["pano-u", 270],
+        ["pano-u", 270]
+      ],
+      "agent_pano_path": ["pano-x", "pano-y", "pano-z", "pano-u"],
+      "subtask_judge": [true, true, false],
+      "manipulation_instruction": "place the cube into the box",
+      "metrics": {
+        "tc": 0,
+        "spd": 3,
+        "kpa": 0.5,
+        "nDTW": 0.6
+      }
+    }
+  },
+  "metrics": {
+    "correct": 1,
+    "tc": 50.0,
+    "spd": 1.5,
+    "sed": 75.0,
+    "nDTW": 80.0,
+    "total_token": 0
+  }
+}
